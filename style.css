@@ -1,4 +1,12 @@
-body {background-color: #100f0f; color: #faf608;}
+body 
+<style>
+  body {
+    background-image: url("Screenshot 2026-10-06 182931.png"); /* Path to your image */
+    background-repeat: repeat;            /* Tiles the image horizontally & vertically */
+    background-attachment: fixed;         /* Locks the background in place on scroll */
+    background-position: top left;        /* Starts the tile pattern from the top-left */
+  }
+</style>
 
 h1,
 h2{
