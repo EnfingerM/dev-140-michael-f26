@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style (1).css">
 </head>
 <body>
 	 <style>
@@ -105,7 +105,8 @@
     }
   </style>
 </head>
-<body>
+	 <script src="script.js"></script>
+</body>
 
   <!-- Keyboard Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -157,18 +158,6 @@
         <div id="form-status" role="status" aria-live="polite"></div>
       </form>
     </section>
-
-    <!-- =========================================================
-         3. API FETCH: Live Weather with Keyboard Refresh
-         ========================================================= -->
-    <section aria-labelledby="weather-heading">
-      <h2 id="weather-heading">3. Local Weather (API Fetch)</h2>
-      <div id="weather-box" aria-live="polite">Loading weather...</div>
-      <button type="button" id="refresh-weather-btn" style="margin-top: 0.75rem;">
-        Refresh Weather
-      </button>
-    </section>
-  </main>
 
   <script>
     /* ========================================================================
@@ -258,60 +247,6 @@
       formStatus.className = 'status-banner success';
       contactForm.reset();
     });
-
-    /* ========================================================================
-       3. API FETCH: Open-Meteo Live Weather with Error Handling
-       ======================================================================== */
-    const weatherBox = document.querySelector('#weather-box');
-    const refreshWeatherBtn = document.querySelector('#refresh-weather-btn');
-
-    const lat = 30.47;
-    const lon = -87.24;
-    const weatherUrl = `https://open-meteo.com{lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph`;
-
-    function getWeatherDescription(code) {
-      if (code === 0) return 'Clear sky';
-      if (code <= 3) return 'Partly cloudy';
-      if (code <= 48) return 'Foggy';
-      if (code <= 67) return 'Rainy';
-      if (code <= 77) return 'Snowy';
-      if (code <= 82) return 'Rain showers';
-      return 'Thunderstorms';
-    }
-
-    async function loadWeather() {
-      weatherBox.textContent = 'Updating weather...';
-      try {
-        const response = await fetch(weatherUrl);
-        if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status}`);
-        }
-
-        const data = await response.json();
-        const current = data.current;
-        const condition = getWeatherDescription(current.weather_code);
-
-        weatherBox.innerHTML = `
-          <p style="margin: 0;">
-            <strong>${Math.round(current.temperature_2m)}°F</strong> — ${condition}<br>
-            <small>Wind: ${Math.round(current.wind_speed_10m)} mph</small>
-          </p>
-        `;
-      } catch (error) {
-        weatherBox.innerHTML = `
-          <p role="alert" style="color: #b91c1c; margin: 0;">
-            Unable to load weather right now (${error.message}).
-          </p>
-        `;
-      }
-    }
-
-    // Keyboard-accessible refresh button (works with Enter and Space)
-    refreshWeatherBtn.addEventListener('click', loadWeather);
-
-    // Load weather on initial page load
-    loadWeather();
-  </script>
  <header>
   <div id="page-title">
     <h1>My Portfolio</h1>
