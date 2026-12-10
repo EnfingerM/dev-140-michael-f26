@@ -39,6 +39,18 @@ img, picture, video, canvas, svg {
   transition: color 0.3s ease;
 }
 
+/* Mobile Layout */
+@media (max-width: 100%) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 1rem;
+  }
+}
 /* Hover effect */
 .nav-links a:hover {
   color: #04AA6D;
