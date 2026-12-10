@@ -70,3 +70,38 @@ function initializePage() {
   container.appendChild(ideaList);
   container.appendChild(listStatus);
   document.body.appendChild(container);
+
+  async function getWeather(city) {
+  try {
+    // 1. Convert city name to coordinates
+    const geoRes = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`
+    );
+    const geoData = await geoRes.json();
+
+    if (!geoData.results || geoData.results.length === 0) {
+      throw new Error("City not found");
+    }
+
+    const { latitude, longitude, name } = geoData.results[0];
+
+    // 2. Fetch current weather using the coordinates
+    const weatherRes = await fetch(
+      `https://open-meteo.com{latitude}&longitude=${longitude}&current_weather=true&temperature_unit=fahrenheit`
+    );
+    
+    if (!weatherRes.ok) {
+      throw new Error(`HTTP error: ${weatherRes.status}`);
+    }
+
+    const weatherData = await weatherRes.json();
+    console.log(`Current weather in ${name}:`, weatherData.current_weather);
+    return weatherData.current_weather;
+
+  } catch (error) {
+    console.error("Failed to fetch weather:", error.message);
+  }
+}
+
+getWeather("Pensacola");
+
