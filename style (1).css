@@ -9,6 +9,7 @@ body
 /* Style the main container */
 .navbar {
   display: flex;
+ justify-content: center; /* Centers the links horizontally */
   align-items: center;
   background-color: purple;
   padding: 1rem 2rem;
