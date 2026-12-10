@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open-Meteo Weather App</title>
+  <link rel="stylesheet" href="style (1).css">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+      margin: 0;
+    }
+    .weather-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .temp {
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+    .error {
+      color: #d93025;
+      font-weight: 500;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="weather-card">
+    <h2>Weather Lookup</h2>
+    
+    <form id="weather-form">
+      <input type="text" id="city-input" placeholder="Enter city (e.g. Pensacola)" required>
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="status-message"></div>
+
+    <div id="weather-result" class="hidden">
+      <h3 id="location-name"></h3>
+      <div class="temp" id="temperature"></div>
+      <p id="condition"></p>
+      <p id="wind"></p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('weather-form');
+    const cityInput = document.getElementById('city-input');
+    const statusMessage = document.getElementById('status-message');
+    const weatherResult = document.getElementById('weather-result');
+
+    // Helper to translate WMO weather codes from Open-Meteo
+    function getWeatherDescription(code) {
+      const codes = {
+        0: 'Clear sky',
+        1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+        45: 'Fog', 48: 'Depositing rime fog',
+        51: 'Light drizzle', 53: 'Moderate drizzle', 55: 'Dense drizzle',
+        61: 'Slight rain', 63: 'Moderate rain', 65: 'Heavy rain',
+        71: 'Slight snow', 73: 'Moderate snow', 75: 'Heavy snow',
+        80: 'Slight rain showers', 81: 'Moderate rain showers', 82: 'Violent rain showers',
+        95: 'Thunderstorm'
+      };
+      return codes[code] || 'Unknown condition';
+    }
+
+    async function fetchWeather(city) {
+      // Reset UI
+      weatherResult.classList.add('hidden');
+      statusMessage.className = '';
+      statusMessage.textContent = 'Loading...';
+
+      try {
+        // 1. Geocode the city name
+        const geoUrl = `https://open-meteo.com{encodeURIComponent(city)}&count=1&language=en&format=json`;
+        const geoRes = await fetch(geoUrl);
+        
+        if (!geoRes.ok) throw new Error('Failed to reach geocoding service.');
+        const geoData = await geoRes.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+          throw new Error(`Could not find "${city}". Try another name.`);
+        }
+
+        const { latitude, longitude, name, admin1, country } = geoData.results[0];
+
+        // 2. Fetch current weather using the modern `current` parameter
+        const weatherUrl = `https://open-meteo.com{latitude}&longitude=${longitude}&current=temperature_2m,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+        const weatherRes = await fetch(weatherUrl);
+
+        if (!weatherRes.ok) throw new Error('Failed to fetch weather data.');
+        const weatherData = await weatherRes.json();
+        const current = weatherData.current;
+
+        // 3. Update the DOM
+        statusMessage.textContent = '';
+        document.getElementById('location-name').textContent = `${name}${admin1 ? `, ${admin1}` : ''} (${country})`;
+        document.getElementById('temperature').textContent = `${Math.round(current.temperature_2m)}°F`;
+        document.getElementById('condition').textContent = getWeatherDescription(current.weather_code);
+        document.getElementById('wind').textContent = `Wind: ${current.wind_speed_10m} mph`;
+        
+        weatherResult.classList.remove('hidden');
+
+      } catch (err) {
+        statusMessage.className = 'error';
+        statusMessage.textContent = err.message;
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const city = cityInput.value.trim();
+      if (city) {
+        fetchWeather(city);
+      }
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
