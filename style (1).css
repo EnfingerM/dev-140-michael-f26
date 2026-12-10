@@ -1,12 +1,46 @@
 body 
-<style>
-  body {
-    background-image: url("https://github.com/EnfingerM/dev-140-michael-f26/blob/main/img/logo.png"); /* Path to your image */
-    background-repeat: repeat;            /* Tiles the image horizontally & vertically */
-    background-attachment: fixed;         /* Locks the background in place on scroll */
-    background-position: top left;        /* Starts the tile pattern from the top-left */
-  }
-</style>
+/* Reset default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Style the main container */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Pushes logo left and links right */
+  align-items: center;
+  background-color: #333;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Align list items horizontally */
+.nav-links {
+  list-style: none; /* Removes bullet points */
+  display: flex;
+  gap: 1.5rem; /* Adds space between links */
+}
+
+/* Style the links */
+.nav-links a {
+  color: blue;
+  text-decoration: underline; /* Removes underline */
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: #04AA6D;
+}
+
 
 h1,
 h2{
