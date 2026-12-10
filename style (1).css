@@ -9,9 +9,9 @@ body
 /* Style the main container */
 .navbar {
   display: flex;
-  justify-content: space-between; /* Pushes logo left and links right */
+  justify-content: center; /* Pushes logo left and links right */
   align-items: center;
-  background-color: #333;
+  background-color: purple;
   padding: 1rem 2rem;
 }
 
@@ -32,7 +32,7 @@ body
 .nav-links a {
   color: blue;
   text-decoration: underline; /* Removes underline */
-  font-size: 1rem;
+  font-size: 30px;
   transition: color 0.3s ease;
 }
 
