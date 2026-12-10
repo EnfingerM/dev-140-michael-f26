@@ -105,3 +105,23 @@ function initializePage() {
 
 getWeather("Pensacola");
 
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('close-btn');
+
+// Open modal when any grid image is clicked
+document.querySelectorAll('.image-grid img').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.showModal();
+  });
+});
+
+// Close when clicking the X button
+closeBtn.addEventListener('click', () => lightbox.close());
+
+// Close when clicking the dark backdrop outside the image
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.close();
+});
