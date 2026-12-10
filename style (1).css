@@ -40,14 +40,17 @@ body
 .nav-links a:hover {
   color: #04AA6D;
 }
+body {
+  background-color: grey;
+}
 
 
 h1,
 h2{
-color: #ff00ee;
+color: black;
 }
 h3{
-color: #58c4f5;
+color: black;
 font-size: 15px;
   text-align: right;
 }
