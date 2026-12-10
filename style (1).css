@@ -58,7 +58,10 @@ h1 {
   font-size: 20px;
   text-align: center;
 }
-
+p {
+  font-size: 20px;
+  text-align: center;
+}
 h2, ul{
   font-size: 1rem;
 }
