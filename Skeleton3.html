@@ -1,66 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta name="viewport" content="width=device-width, initial-scale=1">
-	 <meta charset="UTF-8">
- <link rel="stylesheet" href="style (1).css">
-  <title>Projects/Photos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Photography</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
- <header>
-  <h1>My Photography</h1>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <nav class="navbar">
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="bio.html">About</a></li>
-      <li><a href="Skeleton3.html">Projects</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <h1>My Photography</h1>
+    <nav class="navbar" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bio.html">About</a></li>
+        <li><a href="Skeleton3.html">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
 
-</body>
-</html>
-    </ul>
-  </nav>
-</header>
-<style>
-    .image-grid {
-      display: grid;
-      /* Creates as many columns as fit, each at least 250px wide */
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px; /* Space between images */
-      padding: 12px;
-    }
+  <main id="main-content">
+    <h2>ALL OF THESE PICTURES WERE TAKEN BY ME! HOPE YOU ENJOY THEM.</h2>
 
-    .image-grid img {
-      width: 100%;
-      height: 250px; /* Keeps all rows uniform */
-      object-fit: cover; /* Crops images cleanly instead of stretching them */
-      border-radius: 8px;
-      display: block;
-    }
-  </style>
-</head>
-<body>
-<h2>ALL OF THESE PICTURES WERE TAKEN BY ME! HOPE YOU ENJOY THEM.</h2>
-  <div class="image-grid">
-    <img src="bird in tree.jpg" alt="bird sitting in a tree">
-    <img src="hallway in darkness.jpg" alt="outdoor hallway after dark">
-    <img src="hall.jpg" alt="hallway in hotel">
-    <img src="school in the rain.jpg" alt="parking lot during a rain storm">
-    <img src="sunset over the river.jpg" alt="Sunset over a river">
-    <img src="sunset over the school.jpg" alt="Sunset over a college">
-    <img src="driving to nowhere.jpg" alt="driving on highway with no lights">
-    <img src="bridge.jpg" alt="wooden arch bridge over a small creek">
-    <img src="sky on fire.jpg" alt="Sunset at the beach">
-  </div>
-</body>
-  <main>
-    <p>Thank you for your support!</p>
+    <div class="image-grid">
+      <img src="bird in tree.jpg" alt="Bird sitting in a tree" loading="lazy">
+      <img src="hallway in darkness.jpg" alt="Outdoor hallway after dark" loading="lazy">
+      <img src="hall.jpg" alt="Hallway in a hotel" loading="lazy">
+      <img src="school in the rain.jpg" alt="Parking lot during a rain storm" loading="lazy">
+      <img src="sunset over the river.jpg" alt="Sunset over a river" loading="lazy">
+      <img src="sunset over the school.jpg" alt="Sunset over a college" loading="lazy">
+      <img src="driving to nowhere.jpg" alt="Driving on a highway with no lights" loading="lazy">
+      <img src="bridge.jpg" alt="Wooden arch bridge over a small creek" loading="lazy">
+      <img src="sky on fire.jpg" alt="Sunset at the beach" loading="lazy">
+    </div>
+
+    <p class="callout">Thank you for your support!</p>
   </main>
 
+  <!-- Enlarged-photo viewer, controlled by script.js -->
+  <dialog id="lightbox" class="lightbox" aria-label="Enlarged photo">
+    <button type="button" id="close-btn" class="close-btn" aria-label="Close enlarged photo">&times;</button>
+    <img id="lightbox-img" alt="">
+  </dialog>
+
   <footer>
-    <h3>&copy; 2026 AveryCorvus</h3>
+    <p>&copy; 2026 AveryCorvus</p>
   </footer>
 </body>
 </html>
