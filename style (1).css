@@ -1,11 +1,14 @@
 body 
 /* Reset default spacing */
-* {
-  margin: 0;
-  padding: 0;
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 /* Style the main container */
 .navbar {
   display: flex;
@@ -69,10 +72,19 @@ h2, ul{
   margin: 0 0 16px;
   padding: 12px;
   border-bottom: 2px solid #5c03d9;
+/* Mobile default */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr;  place-items: center;        /* phones: 1 column */
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
 @media (min-width: 640px) {
