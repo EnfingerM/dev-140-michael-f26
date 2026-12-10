@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Michael's Portfolio - shared stylesheet (linked from every page)
+   ========================================================================== */
+
+:root {
+  --bg: grey;
+  --surface: #ffffff;
+  --text: #111111;
+  --brand: purple;
+  --brand-line: #5c03d9;
+  --accent: #e1f604;
+  --link-hover: #ffe66d;
+  --primary: #1d4ed8;
+  --primary-dark: #1e40af;
+  --focus-ring: #f59e0b;
+  --error: #b91c1c;
+  --success: #15803d;
+  --border: #94a3b8;
+  --line: #cbd5e1;
+  --white: #ffffff;
+}
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1, h2, h3 {
+  color: var(--text);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2rem; text-align: center; }
+h2 { font-size: 1.4rem; }
+
+p { font-size: 1.1rem; }
+ul, ol { font-size: 1rem; }
+
+a { color: var(--primary); }
+
+/* ---------- Accessibility helpers ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.image-grid img:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  border-bottom: 2px solid var(--brand-line);
+  padding-top: 1rem;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--brand);
+  padding: 1rem 2rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: underline;
+  font-size: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--link-hover);
+}
+
+/* Set automatically by script.js for the page you are on */
+.nav-links a[aria-current="page"] {
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .navbar { padding: 1rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 1.25rem; }
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 2px solid var(--brand-line);
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Cards & callouts ---------- */
+.callout {
+  border: 2px solid hsl(68, 100%, 50%);
+  background: var(--surface);
+  padding: 1rem;
+  text-align: center;
+  max-width: 70ch;
+  margin: 1rem auto;
+}
+
+.content-card {
+  margin: 1rem 0;
+  padding: 10px;
+  border: 3px solid var(--accent);
+}
+
+.profile-pic {
+  max-width: 280px;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow-wrap: anywhere;
+}
+
+section {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+section h2 { margin-top: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--primary-dark); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn-spaced { margin-top: 0.75rem; }
+
+.details-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f1f5f9;
+  border-left: 4px solid var(--primary);
+  border-radius: 4px;
+}
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: 1rem; }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border: 2px solid var(--error);
+  background: #fef2f2;
+}
+
+.error-msg {
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-height: 1.3rem;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.status-banner {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.status-banner.success {
+  background: #dcfce7;
+  color: var(--success);
+  border: 1px solid #86efac;
+}
+
+/* ---------- Little Sparks (idea collector) ---------- */
+#idea-input.is-typing {
+  border-color: var(--success);
+  background: #f0fdf4;
+}
+
+.hint {
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.idea-form-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.idea-form-row input {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.idea-list {
+  padding-left: 1.25rem;
+}
+
+.idea-list li {
+  margin-bottom: 0.5rem;
+}
+
+.idea-list button {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ---------- Photo gallery & lightbox ---------- */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.image-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.image-grid img:hover { opacity: 0.9; }
+
+.lightbox {
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 8px;
+}
+
+.close-btn {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
